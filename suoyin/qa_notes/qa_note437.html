@@ -1,0 +1,1368 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="Generator" content="EditPlus®">
+  <meta name="Author" content="">
+  <meta name="Keywords" content="">
+  <meta name="Description" content="">
+  <title>【非常见问题杂笔记】合并注册号，公司名注册操作系统语言无效排查，获取份数样例22等</title>
+  <!--<script language="javascript" src="LodopFuncs.js"></script>-->
+ <!-- <script src='http://localhost:8000/CLodopfuncs.js'></script>-->
+ </head>
+ <body>
+<style>
+ body{margin:0px;}
+.body {width:100%;}
+a{text-decoration:none;color:black;}
+h1{font-size:1.625em;}
+h2{font-size:1.375em;}
+/**.box{float:left;}**/
+.header_box {width:100%;}
+.header{padding:1%;
+background-color:#f1f1f1;}
+/**border:1px solid #e9e9e9;}**/
+
+.header_bottom{width:100%;}
+.menuitem {
+    margin-top:0;
+    margin-left:0;
+    margin-bottom:0;
+    padding:1%;
+    border-bottom:1px solid #e9e9e9;
+    cursor:pointer;
+}
+
+.main {padding:1%;}
+.main_middle { width:100%;}
+
+
+.box_footer {width:100%;margin-bottom:0;}
+.footer {
+    padding:1%;
+    text-align:center;
+    background-color:#f1f1f1;
+    font-size:0.625em;
+}
+
+@media only screen and (max-width: 500px) {
+    .menu_left{width:100%;}
+    .menuitem { margin:1%;padding:1%;}
+
+    .main_middle { width:100%;}
+    .main {padding:1%;}
+
+    .box_right {width:100%;}
+    .right { padding:1%;
+    }
+
+    .box { margin-right:0; float:left; }
+}
+
+</style>
+<div class="body"><!--body开始-->
+        <div class="box header_box"><!--header开始-->
+            <div class="header">
+                <h1>LODOP超简短问答-【非常见问题杂笔记】合并注册号，公司名注册操作系统语言无效排查，获取份数样例22等</h1>
+            </div>
+        </div><!--header结束-->
+<div class="header_bottom"> 
+		   <a href="../../index.html"><div class="menuitem">花谢悦神的主页</div></a>	
+		   <a href="../phoneQA004.html"><div class="menuitem">lodop问答主页</div></a> 
+		   <a href="../phoneQA_dange.html"><div class="menuitem">问答主页（单个问答链接）</div></a> 
+		   <a href="../qa_notes3.html"><div class="menuitem"><span style="color:blue;">问答等记录笔记，具体问题</span></div></a>
+</div>
+        <div class="box main_middle"><!--main_middle开始-->
+            <div class="main">
+<h1>【非常见问题杂笔记】合并注册号，公司名注册操作系统语言无效排查，获取份数样例22等</h1>
+------------<br>
+1.<span style="color: blue;font-weight: bold;">购买了多个注册，不同的ip.还有本地ip.能，LODOP.SET_LICENSES();能支持把所有注册码都填上吗，然后这样我就不用区分那个ip用哪个注册码了，反正全都有</span><br>
+域名和ip可以同时生效，最多同时支持3个，可尝试自己合并下，例如：<br>
+LODOP.SET_LICENSES("", "某ip或域名注册号1", "ip或域名注册号2", "某ip或域名注册号3");<br>
+<br>
+超过3个，加判断<br>
+<br>
+超过3个，多个ip或域名注册同时生效，可判断下地址，是哪个用哪个注册语句：<br>
+if (window.location.hostname.indexOf("192.168.0.1")>-1) {LODOP.SET_LICENSES("","192.168.0.1的注册号","",""); } else<br>
+if (window.location.hostname.indexOf("192.168.0.2")>-1) {LODOP.SET_LICENSES("","192.168.0.2的注册号","",""); } else<br>
+if (window.location.hostname.indexOf("192.168.0.3")>-1) {LODOP.SET_LICENSES("","192.168.0.3的注册号","",""); } else<br>
+if (window.location.hostname.indexOf("192.168.0.4")>-1) {LODOP.SET_LICENSES("","192.168.0.4的注册号","",""); } else<br>
+......<br>
+<br>
+（--正好月初，比较忙，虽然昨天开了一张发票，但早上还是有两张发票，还需要新建新月份的excel表格，把之前的复制一份，<br>去掉后面的两列。想着早上还是按照原来的，先开完发票再回复，减少边开票边回复情况，但领导来了，看到群里没人回复，自己就先简单复制回复了下，再去开另一张票。--）<br>
+2.<span style="color: blue;font-weight: bold;">打印的证书 一面是正常的   一面就不居中了  是调哪个参数？好久之气遇到过   忘记了</span><br>
+用xps或pdf虚拟打印机测试下，<br>
+win7以后系统自带Microsoft XPS Document Writer虚拟打印机或者 下载安装群文件里的Doro PDF Writer虚拟打印机<br>
+<br>
+如果虚拟打印机第二页是也有问题，调整下第二页打印项的左边距，调整到合适的大小<br>
+<br>
+3.<span style="color: blue;font-weight: bold;">我设置了这个  因为我们打印机要打印不同内容 自动切换纸盒的</span><br>
+参考样例7 http://www.c-lodop.com/demolist/PrintSample7.html<br>
+获取当前的纸盒参数，切换不同纸盒，获取下参数值。<br>
+获取参数后参考样例6指定，不同打印机纸盒参数不同。<br>
+或不控制，用打印机自带的方法控制纸盒。<br>
+<br>
+如果控制不了，去掉纸盒参数，用打印机自己的方法控制纸盒，<br>
+<br>
+不同打印机的纸盒参数可能有差异，如果不能统一打印机，建议去掉lodop的控制，直接用打印机自己的方法控制<br>
+<br>
+和纸盒的参数有关，您的老版本是版本多少<br>
+<br>
+安装最新版6647再测试下，http://www.c-lodop.com/download.html<br>
+<br>
+4.<span style="color: blue;font-weight: bold;">打印出来这个章不全</span><br>
+（图）<br>
+截图下您的打印预览效果<br>
+<br>
+是否是最新版6647，发一下您的打印预览的截图<br>
+<br>
+LODOP.PREVIEW();<br>
+<br>
+用xps或pdf虚拟打印机测试下，<br>
+win7以后系统自带Microsoft XPS Document Writer虚拟打印机或者 下载安装群文件里的Doro PDF Writer虚拟打印机<br>
+<br>
+（私聊的，发文件)<br>
+<br>
+并用这个lodop的7143测试下，用虚拟打印机输出测试<br>
+<br>
+纸盒和打印机有关，是否还有其他有纸盒的打印机，用其他打印机指定纸盒测试下<br>
+<br>
+----本来想等客户测试完7143如果不行，一块反馈的--<br>
+（图）<br>
+群X的客户反馈，6647版本指定纸盒正常，lodop7142打印机会有提示<br>
+-------------------------<br>
+(--后续客户反馈，7143，pdf和纸盒都可以了，该问题未反馈--）<br>
+<br>
+5.<span style="color: blue;font-weight: bold;">打印时候第一行最后面少了一个字，怎么处理？</span><br>
+如果是add_print_text纯文本，减小打印项宽度，会根据打印项宽度换行<br>
+<br>
+打印项是什么语句输出的，是add_print_text纯文本，还是add_print_htm超文本<br>
+<br>
+htm调整内部内容和样式，不要超出纸张，控制在纸张宽度范围内，留足边距<br>
+查看lodop内部解析的html信息，见http://www.c-lodop.com/faq/pp8.html<br>
+<br>
+如果可以接受缩放，缩放，参考样例42 http://www.c-lodop.com/demolist/PrintSample42.html<br>
+或直接调整内容和样式<br>
+<br>
+6.<span style="color: blue;font-weight: bold;">这个左侧两张使用富文本汉字打不出来</span><br>
+打印项是什么语句输出的，是add_print_text纯文本，还是add_print_htm超文本<br>
+<br>
+富文本是指文本框吗，如果是，参考http://www.c-lodop.com/demolist/PrintSample23.html<br>
+<br>
+7.<span style="color: blue;font-weight: bold;">正面往右偏移了  背面往左偏移了</span><br>
+如果双面是两个分别的打印项，调整各自的左边距增大或减小<br>
+<br>
+8.<span style="color: blue;font-weight: bold;">lodop在凌晨三点重启的时候，如果那时候正在打印条码，打印的条码会丢失需要重新打印吗 </span><br>
+如果有任务正在打印，会延后重启，可以测试下效果<br>
+<br>
+9.<span style="color: blue;font-weight: bold;">打印设置默认2份，改成1份后不生效</span><br>
+份数 参考样例7 http://www.c-lodop.com/demolist/PrintSample7.html<br>
+<br>
+一些优先级 http://www.c-lodop.com/blogs/Blog002.html<br>
+用语句设置下份数，优先级最高<br>
+<br>
+一些优先级 http://www.c-lodop.com/blogs/Blog002.html<br>
+首选项默认的优先级最低，用代码设置测试下<br>
+<br>
+第二优先级是上次用预览窗口输出时选择的打印份数，Lodop按任务名对应记忆下来。<br>
+以上两种方式按优先级别原则，体现在如下截图中的份数，如果按第一优先执行了SET_PRINT_COPIES函数，则这里的份数禁止修改，否则可以修改，而且还会再次记忆下来。<br>
+<br>
+第一优先级是语句指定的，用语句指定测试下<br>
+如果之前有记忆的份数，这个任务不会走首选项里的默认值，并以管理员权限安装最新版c-lodop测试下<br>http://www.c-lodop.com/download.html<br>
+<br>
+10.<span style="color: blue;font-weight: bold;">table>标签上的css样式 border-top:0.75pt solid #333，针式打印机打出来会是虚线，这个还需要加上什么属性吗？</span><br>
+测试下官网的表格样例等，http://www.c-lodop.com/demolist/PrintSample2.html<br>
+如果样例正常，修改下样式试试。<br>
+并用虚拟打印机或激光打印机测试对比下<br>
+<br>
+理论上本机虚拟打印没问题的话，说明插件代码没问题，程序可做的努力就的确很少了，毕竟windows下的打印是微软倡导的设备无关系原则，要在打印机和打印驱动程序 系统上排查下<br>
+<br>
+虚拟打印机正常，和打印机或打印机驱动有关，有的打印机可能黑白和浅色设置有区别<br>
+<br>
+11.<span style="color: blue;font-weight: bold;">这个二维码 有的打印机正常，有大打印机会缩小扫描不出来</span><br>
+用xps或pdf虚拟打印机测试下，<br>
+win7以后系统自带Microsoft XPS Document Writer虚拟打印机或者 下载安装群文件里的Doro PDF Writer虚拟打印机<br>
+<br>
+如果虚拟打印机也有问题，发一下这个二维码打印项语句，这边测试下<br>
+<br>
+并以管理员权限安装最新版c-lodop测试下http://www.c-lodop.com/download.html<br>
+<br>
+（图）<br>
+这边测试也是小的，有问题的客户端的c-lodop版本是多少<br>
+<br>
+（图）<br>
+（图）<br>
+这边用的6648，您截图下这个大的二维码的电脑上，进入打印设计，查看下宽高是否是这个值，宽高是否相同<br>
+<br>
+最新的测试版是7143，这边可以发您测试下，<br>
+如果测试版功能可以，也可以用这个。<br>
+<br>
+（私聊，文件）<br>
+最新的测试版是7143，这个是最新的lodop测试版，可以测试下效果<br>
+<br>
+（---私发给客户时，看到聊天记录，该客户是之前自己发给对方7137测试版的解决pdf打印问题的--）<br>
+<br>
+---------反馈到梦泰尔群--------<br>
+（图）<br>
+LODOP.ADD_PRINT_BARCODE(19,15,52,52,"QRCode","2094673046603254745");<br>
+LODOP.SET_PRINT_STYLEA(0,"QRCodeVersion",2);<br>
+群X的客户反馈lodop7和c-lodop二维码大小不一致，测试是这个效果<br>
+c-lodop6648该二维码比较小，lodop7143这个二维码比较大。<br>
+----------------<br>
+<br>
+后续：<br>
+lodop7的条码语句支持的版号全，更接近第3,4参数设置的大小。按这个思路测试对比下<br>
+<br>
+12.<span style="color: blue;font-weight: bold;">这个比例变更，有些电脑预览没变化，有些电脑正常变化</span><br>
+在有问题的电脑上，以管理员权限安装最新版c-lodop测试下http://www.c-lodop.com/download.html<br>
+并查看下纸张是否一致，预览下方状态栏的纸张是否相同<br>
+<br>
+13.<span style="color: blue;font-weight: bold;"> 打印是的时候出现这种问题，使用的版本是6.6.4.5。 这个现象还是偶发的</span><br>
+以管理员权限安装最新版c-lodop测试下http://www.c-lodop.com/download.html<br>
+并用xps或pdf虚拟打印机测试下，<br>
+win7以后系统自带Microsoft XPS Document Writer虚拟打印机或者 下载安装群文件里的Doro PDF Writer虚拟打印机<br>
+<br>
+建议用这个两个虚拟打印机，windows自带的这个对一些自定义纸张不支持，也可能会有问题<br>
+win7以后系统自带Microsoft XPS Document Writer虚拟打印机或者 下载安装群文件里的Doro PDF Writer虚拟打印机<br>
+<br>
+14.<span style="color: blue;font-weight: bold;"> lodop7水印</span><br>
+控件注册号 注意事项 最新价格表、购买方式和使用方法见(官网)：<br>
+http://www.c-lodop.com/Lodop_Lic.html<br>
+linux版需要购买乙类注册<br>
+<br>
+是否是购买的乙类注册，和甲类注册不通用<br>
+<br>
+需要是乙类注册，台级注册类型<br>
+<br>
+15.<span style="color: blue;font-weight: bold;">（免费群的问注册无效问题，同事让对方加vip群VIP群，但对方申请的群58是免费群）加了，麻烦通过下</span><br>
+参考http://www.c-lodop.com/about.html<br>
+vip群号是带字母的这些<br><br>
+          群Y：756384287(有空)<br>
+          群X：767547501(有空)<br>
+加一下有空群，加群时输入购买时的一些信息，如收注册号的邮箱，或ip或域名公司名，或注册号，这边搜到后会验证通过<br>
+<br>
+购买的是什么类型的注册号，是ip域名的，还是公司名的，<br>
+根据购买类型参考排查一下http://www.c-lodop.com/faq/ph01.html<br>
+<br>
+是的，公司名称注册<br>
+<br>
+LODOP.SET_LICENSES........<br>
+LODOP.PRINT();<br>
+直接放到PRINT()语句前面测试下。<br>
+如果是个别电脑出现问题，再排查下语言条目，根据购买类型参考排查一下http://www.c-lodop.com/faq/ph01.html<br>
+<br>
+是一个电脑有问题，还是所有电脑都注册号无效<br>
+如果是个别电脑出现问题，排查里面的操作系统语言条目<br>
+<br>
+只有一个电脑有问题，排查里面的个别电脑出问题的条目<br>
+公司名验证操作系统的语言http://www.c-lodop.com/faq/ph01.html<br>
+<br>
+公司名称注册，和访问地址无关，验证操作系统的语言http://www.c-lodop.com/faq/ph01.html<br>
+<br>
+去掉那个语言的语句，查看下当前系统的区域语言是否是简体中文<br>
+<br>
+您的注册语句看起来只有一个简体中文，<br>
+只支持简体中文的操作系统，在有问题的客户端观察下当前的区域语言，和查看下系统信息，是否是安装的简体中文的操作系统，区域语言是否一致<br>
+<br>
+您的注册语句看起来只有一个简体中文，<br>
+只支持简体中文的操作系统，在有问题的客户端观察下当前的区域语言，和查看下系统信息，是否是安装的简体中文的操作系统，区域语言是否一致<br>
+<br>
+http://localhost:8000/<br>
+（图）<br>
+直接在欢迎页面测试下，加上注册语句，预览查看下方状态栏是否显示公司名<br>
+<br>
+http://localhost:8000/<br>
+（图）<br>
+直接在欢迎页面测试下，加上注册语句，预览查看下方状态栏是否显示公司名，防止一些调用问题，或其他注册号冲掉了之前的语句<br>
+<br>
+私发一下注册语句，这边测试下<br>
+<br>
+ LODOP.SET_LICENSES('XXXX', 'XXXX', '', '');<br>
+复制这句，在该欢迎页面测试下<br>
+（图）<br>
+这边测试预览可以显示公司名<br>
+<br>
+（----测试预览不了，查看下JS报错，原来分号问题，客户给的分号是中文字符的，修改为英文的可以了，但客户说只有一个电脑有问题，应该不是这个分号问题吧，这个分号可能是客户后来加上的--）<br>
+<br>
+在该有问题的客户端电脑上测试下<br>
+<br>
+这个系统安装时，是否是简体中文的系统。<br>
+不能是外文系统安装中文包的情况<br>
+<br>
+7.2 区域语言与操作系统不一致，用下图解决：操作系统修改区域语言与操作系统一致。<br>
+7.3 外文系统+搭配中文包的混合情况，导致公司名称顶级授权无法生效，安装纯外文或纯中文操作系统可解决，不要安装中文包，或购买域名顶级注册授权解决<br>
+<br>
+如果是纯简体中文的系统，安装下后续的操作系统补丁试试<br>
+<br>
+并安装最新版6647测试下http://www.c-lodop.com/download.html<br>
+<br>
+其他电脑也不行吗， LODOP.SET_LICENSES('杭州诚道科技股份有限公司', 'BD6AA707FAE17DF1656A58B87E83CA3B', '', '');<br>
+直接复制我的这一句，在欢迎页面测试下，并查看下安装版本是否是最新版<br>
+<br>
+(---该客户说其他电脑也不行，之前说的一台电脑，如果都有问题，那可能不是语言问题，仔细观察截图，发现对方访问不是本地的c-lodop--)<br>
+<br>
+访问本地的c-lodop<br>
+<br>
+访问http://localhost:8000<br>
+<br>
+访问http://localhost:8000<br>
+中间需要是localhost，直接在浏览器里访问这个地址<br>
+<br>
+（图）<br>
+在这个本地的欢迎页面里填入注册号，预览或直接打印测试下<br>
+<br>
+这个是远程的地址，访问本地的c-lodop测试下，访问http://localhost:8000<br>
+<br>
+http://localhost:8000<br>
+直接在浏览器里复制这个地址，中间的localhost不要修改，公司名称注册是对第一种本地打印角色的<br>
+<br>
+如果本地也有问题，截图下当前的操作系统信息。<br>
+<br>
+截图下当前操作系统的信息，查看下是否安装的是中文简体版windows<br>
+<br>
+----------反馈到梦泰尔群---<br>
+（图）<br>
+群Y的客户（qq号：XXX，qq昵称：XXXX），<br>
+（图）<br>
+LODOP.SET_LICENSES('杭州诚道科技股份有限公司', 'BD6AA707FAE17DF1656A58B87E83CA3B', '', '');<br>
+该客户有台电脑，公司名称注册有水印，预览里不显示公司名，该客户排查了链接里的语言条目，是中文简体，反馈该电脑注册无效。公司名高级注册，这个是操作系统截图。<br>
+------<br>
+<br>
+这个是中文简体的，不好判断，这边反馈下，目前发现的注册无效都在里面<br>
+<br>
+(图）<br>
+这个预览替换成LODOP.PRINTA();，测试下直接打印输出是否有水印<br>
+<br>
+公司名称注册不验证地址栏的地址，只验证操作系统语言<br>
+<br>
+不好判断，可能和该电脑的操作系统的一些地方有关，您可以再排查下，如果找到出问题的地方可以反馈下。<br>
+这边同事的win7测试也是正常的，或您该电脑的重装下系统试试。<br>
+<br>
+LODOP.SET_LICENSES('XXX', 'XXX', '', '');<br>
+（图）<br>
+是点击的上面的这个打印预览吗，直接复制该语句测试下，这边测试这语句正常。<br>
+<br>
+这边测试的机器该语句都这正常，复制的我自己的这个语句<br>
+<br>
+没有关系，只验证操作系统语言<br>
+<br>
+或对比下可以去掉水印，和去不掉水印的电脑，是否有什么区别。<br>
+如果有共享打印机，也可以删除所有共享打印机再测试下<br>
+<br>
+如果您的网站外网可以访问，做个简单例子放到服务器上，这边测试下<br>
+可以只写一个htm页面放服务器上，发一下地址。<br>
+<br>
+不好判断，只测试该注册语句，这边多台电脑测试是正常的。<br>
+只能再从其他地方排查，如果您开发的本机正常，可以做个html静态的页面放服务器上，这边访问测试下。<br>
+<br>
+用xps或pdf虚拟打印机测试下，<br>
+win7以后系统自带Microsoft XPS Document Writer虚拟打印机或者 下载安装群文件里的Doro PDF Writer虚拟打印机<br>
+排除下打印机或打印机驱动问题<br>
+<br>
+查看下虚拟打印机是否有水印输出，用PRINTA直接打印输出。<br>
+并查看下输出效果，如果没有偏移，偏移 参考http://www.c-lodop.com/faq/pp17.html<br>
+<br>
+13. 个别打印机的缓存机制在捣乱，目前发现有些打印机会重复输出旧的打印任务，这应该属于打印机故障范畴(很奇葩的故障)，但会严重影响注册号的测试认定。如果以上所有步骤都排查无误，而且打印维护的“关于”按钮也看不到了，真实打印仍有水印时，建议您重启一下该打印机。<br>
+<br>
+用虚拟打印机测试下，如果虚拟打印机输出的xps或pdf没有水印，和打印机或打印机驱动有关<br>
+<br>
+win7以后系统自带Microsoft XPS Document Writer虚拟打印机或者 下载安装群文件里的Doro PDF Writer虚拟打印机<br>
+<br>
+安装虚拟打印机后，选择该打印机，打印成xps或pdf文件<br>
+<br>
+安装后会在windows打印机列表里，选择该虚拟打印机进行打印<br>
+<br>
+是的，选择虚拟打印机可以模拟打印<br>
+<br>
+都可以，pdf是打印成pdf文件，xps是打印称xps文件<br>
+<br>
+选择打印机后，点打印，查看下输出的是否有水印输出<br>
+<br>
+查看下纸张最下方是否有水印输出<br>
+<br>
+直接在欢迎页面改成直接打印测试下，PRINTA输出，欢迎页面是有内容的<br>
+<br>
+改成PRINTA输出，这个会弹出打印机选框，选这个虚拟打印机<br>
+<br>
+是否页面有直接打印和预览，必须所有的预览和打印都加注册语句，不能只有直接打印加，预览不加。<br>
+<br>
+页面所有任务都要加注册语句， 不能直接打印加，预览不加，这属于规避注册显示<br>
+<br>
+清理下浏览器，刷新页面，再加上注册语句测试下<br>
+<br>
+（图）<br>
+该可直接测试的欢迎页面<br>
+（图）<br>
+这个是打印机型号<br>
+<br>
+如果确认只有这个打印机有问题，发一下这个打印机驱动，这边反馈下<br>
+<br>
+---------反馈到梦泰尔群--------<br>
+（图）<br>
+（图）<br>
+该客户反馈可能和打印机有关，该打印机放到其他正常的电脑上也会出现水印。<br>
+图中是真实打印机和虚拟打印机预览截图，真实打印机下方不显示公司名，后续让客户用虚拟打印机测试，虚拟打印机预览下方显示本次注册无效<br>
+------------<br>
+<br>
+重启电脑，刷新页面再测试下<br>
+<br>
+重启打印机测试下，其他系统连这个打印机也是有水印吗<br>
+<br>
+（图）<br>
+先排除下链接里的第13条13. 个别打印机的缓存机制在捣乱，重启打印机后再测试下。<br>
+<br>
+其他系统连这个打印机没有水印吗，<br>
+(图）<br>
+您之前指的其他系统用这个设备也有水印，是指这个打印机，还是不同的电脑。<br>
+<br>
+不同的机器都用虚拟打印机测试下，查看下虚拟打印机的输出效果，PRINTA输出<br>
+查看下是否只有这一台电脑虚拟打印机输出的文件有水印输出<br>
+<br>
+找一台有问题的机器测试，先排除下打印机问题<br>
+<br>
+排除打印机问题，这台有问题的机器用虚拟打印机和真实打印机测试下，是否只有真实打印机有水印<br>
+<br>
+其他电脑都是没有水印的吗，之前您说的目前win7和win11有水印，是只有这两台机器有水印吗<br>
+<br>
+您做个例子文件放到您的服务器上，如果外网能访问，发一下这个地址，这边找多台电脑测试下<br>
+<br>
+一个简单html例子就行，一个任务，加上注册语句。<br>
+<br>
+外网无法访问，也无法远程，不好判断，或重装下该操作系统试试<br>
+<br>
+换了电脑也不行，那就不是一台机器出问题了，是所有电脑都有水印吗<br>
+<br>
+您目测试了几台电脑，发一下当前有水印和没有水印的情况。<br>
+<br>
+其他打印机和虚拟打印机是否有水印输出<br>
+<br>
+所有电脑和所有打印机都有水印，没有可以去掉水印的情况，是这样吗<br>
+<br>
+是指所有和所有打印机都有水印，不存在去掉水印的情况吗<br>
+<br>
+是指不存在去掉水印的情况吗？<br>
+<br>
+参考http://www.c-lodop.com/about.html<br>
+和领导说了，您可以打这个电话，0538-8607677<br>
+<br>
+--------反馈到梦泰尔群-------<br>
+（图）（图）<br>
+目前该客户之前说的是一台，后来说的win11也有问题，目前说的是三台电脑都有水印，虚拟打印机也有水印。<br>
+之前发的那个截图虚拟打印机显示本次注册无效，客户说清理缓存刷新页面后，还是有水印，后续客户测试了新的A4打印机也有水印，<br>所有电脑和打印机都有水印，能和打印机无关了。<br>
+该客户想用电话沟通。<br>
+<br>
+（图）（图）<br>
+该客户用的是最新版6647，直接在欢迎页面测试的<br>
+-----------------------<br>
+<br>
+（----领导在电话里让对方重做系统，还是领导有说服力，客户后续没有继续问，估计是重做那几个电脑的系统了---）<br>
+<br>
+(图）<br>
+是的，他在群Y里发过截图<br>
+<br>
+好的，目前客户可能去找一台电脑重装系统了，等客户反馈后再告诉客户赠送的事情。<br>
+<br>
+您好，领导反馈，当初这种注册号仅支持简体中文。如果是繁体中文或任何外文及混合语言包都可能失败。建议补差价升级到顶级注册。<br>
+控件注册号 注意事项 最新价格表、购买方式和使用方法见(官网)：<br>
+http://www.c-lodop.com/Lodop_Lic.html<br>
+公司名高级可以补差价到公司名称顶级注册类型。可以联系下淘宝旺旺客服，说明情况。<br>
+<br>
+公司名顶级的，减去当时购买公司名高级的，可以补差价升级到公司名顶级注册。<br>
+领导反馈，公司名顶级可能可以解决该问题<br>
+<br>
+（图）<br>
+3:客户端操作系统不限中文,既同时支持简体中文、繁体中文、英日俄韩德等纯外文系统<br>
+(外文系统+搭配中文包的混合情况除外，需购域名顶级注册)<br>
+外文系统+搭配中文包的混合情况除外，如果是中文系统加其他语言包，领导说的应该是可以的<br>
+<br>
+目前没有遇到这个情况，可以先尝试重装纯简体中文系统，测试是否可以解决，或单独针对该项目购买域名顶级。<br>
+关于升级和域名顶级问题，您可以在淘宝旺旺上咨询下。<br>
+<br>
+16.<span style="color: blue;font-weight: bold;">（水印图）</span><br>
+可以用写在每个打印方法里，每次打印的时候都要执行，也可以放在LodopFuncs.js标注处，每次调用LODOP的时候统一调用。<br>
+<br>
+LODOP.SET_LICENSES........<br>
+LODOP.PRINT();<br>
+可以先直接放到PRINT()语句前面测试下。<br>
+<br>
+加上后清理下浏览器缓存，直接打印测试下是否可以去掉水印<br>
+<br>
+17.<span style="color: blue;font-weight: bold;">会一直提醒有窗口已打开，先关闭，但是任务栏里也没有打开的窗口，这种怎么排查问题</span><br>
+参考http://www.c-lodop.com/faq/pp27.html<br>
+<br>
+排查链接里的条目，<br>
+并排查是否有共享打印机，目前发现共享打印机会导致一些问题，删除共享打印机后，重新安装试试。<br>
+<br>
+测试下官网样例http://www.c-lodop.com/demolist/PrintSample2.html<br>
+双击桌面上的c-lodop快捷方式，重启一下本机的c-lodop，重启c-lodop后刷新页面。<br>
+重启c-lodop后，刷新下页面后再点击样例的预览试试，只点击一次。<br>
+<br>
+先排查是否有共享打印机，目前发现共享打印机故障会导致一些问题，删除共享打印机后，重新安装试试。<br>
+<br>
+并以管理员权限安装最新版c-lodop测试下http://www.c-lodop.com/download.html，测试是否可以安装到启动成功界面<br>
+<br>
+测试下官网样例http://www.c-lodop.com/demolist/PrintSample2.html<br>
+测试下样例2，点预览试试<br>
+<br>
+如果一直弹出这个，查看下浏览器的JS报错信息<br>
+<br>
+查看下浏览器的控制台的JS报错信息，是否有JS报错<br>
+<br>
+测试下样例<br>
+http://www.c-lodop.com/demolist/PrintSample2.html<br>
+或者<br>
+https://www.lodop.net/demolist/PrintSample2.html<br>
+如果是http的测试http的例子，如果是https网站，测试https的例子<br>
+如查看下浏览器的JS报错信息<br>
+<br>
+测试下欢迎页面，<br>
+http://localhost:8000/<br>
+查看下方是否能显示打印机列表，选不同的打印机测试下<br>
+<br>
+(--后续客户反馈，重启了插件服务就可以了--）<br>
+<br>
+18.<span style="color: blue;font-weight: bold;">打印页面中有一个白底，还有一个虚线，虚线内容和白底的内容有什么区别呀，哪个代表着纸张大小</span><br>
+“可打区域”边缘与打印机本身有关，表现在预览里是虚线，可打区域的影响<br>
+http://www.c-lodop.com/faq/pp26.html<br>
+<br>
+白色的是纸张大小，纸张设置，参考样例5 http://www.c-lodop.com/demolist/PrintSample5.html<br>
+纸张的一些优先级 http://www.c-lodop.com/blogs/Blog002.html<br>
+虚线是真实打印机的可打区域，http://www.c-lodop.com/faq/pp26.html<br>
+<br>
+19.<span style="color: blue;font-weight: bold;">信创版本的这个图标就这么大吗</span><br>
+安装最新版lodop7测试下，http://www.c-lodop.com/download.html<br>
+<br>
+操作系统版本，CPU型号发一下<br>
+<br>
+可以截图下操作系统的信息，并查看下当前操作系统是否有地方设置了缩放<br>
+<br>
+20.<span style="color: blue;font-weight: bold;">打印完成后有没有回调方法</span><br>
+参考样例35 http://www.c-lodop.com/demolist/PrintSample35.html<br>
+样例45的13 http://www.c-lodop.com/demolist/PrintSample45.html<br>
+样例35返回的“打印成功”实际仅是成功加入后台队列。<br>
+样例45的13 判断“JOB不在队列”就足可认定已经打印成功。<br>
+一般建议使用样例4，35方法简单判断打印成功，发送打印指令加入打印机队列算打印成功。<br>
+<br>
+状态码的成功需要打印机支持，如果想捕获状态，建议样例45的13 判断“JOB不在队列”就足可认定已经打印成功。<br>
+<br>
+21.<span style="color: blue;font-weight: bold;">获取页码数参考哪个</span><br>
+如果是想设置页码，<br>
+页码，参考样例6 http://www.c-lodop.com/demolist/PrintSample6.html<br>
+样例43http://www.c-lodop.com/demolist/PrintSample43.html<br>
+<br>
+打印预览或打印后可以获取，参考样例22，http://www.c-lodop.com/demolist/PrintSample22.html<br>
+<br>
+22.<span style="color: blue;font-weight: bold;">苹果电脑装后还是提示这个</span><br>
+是否能安装到启动成功界面<br>
+<br>
+安装最新版7144测试下，http://www.c-lodop.com/download.html<br>
+<br>
+清理下浏览器缓存，刷新页面<br>
+<br>
+刚刚更新了7144，刷新页面，下载7144安装测试下<br>
+<br>
+是否能安装到启动成功界面<br>
+<br>
+测试下样例<br>
+http://www.c-lodop.com/demolist/PrintSample2.html<br>
+或者<br>
+https://www.lodop.net/demolist/PrintSample2.html<br>
+如果是http的测试http的例子，如果是https网站，测试https的例子<br>
+如果样例报错，查看下浏览器的JS报错信息<br>
+<br>
+23.<span style="color: blue;font-weight: bold;">打印html样式会有兼容性问题吗</span><br>
+如果出现样式问题：<br>
+查看lodop内部解析的html信息，见http://www.c-lodop.com/faq/pp8.html<br>
+分析差异点，因浏览器版<br>
+（..三段..)<br>
+<br>
+排查下样式http://www.c-lodop.com/faq/pp8.html，尽量避免使用有差异的属性，通过删减或做简单例子排查，找到出问题的样式，修改样式。<br>
+<br>
+24.<span style="color: blue;font-weight: bold;">C-Lodop 6.6.4.2（64 位），ADD_PRINT_PDF 下载自签名 https URL 的 PDF，预览空白；同一 URL 浏览器可正常下载；</span><br>
+参考欢迎页面的第四步，(例如Https方式)需先下载好再打印，<br>
+（注意这步演示需要访问地址https://localhost.lodop.net:8443/c_pdfprint才行）<br>
+且pdf所在域名和当前域名在同一个域名下，否则会有跨域问题，<br>
+<br>
+25.<span style="color: blue;font-weight: bold;">获取不到页码，需要什么时候获取呢</span><br>
+打印或预览后获取，用回调函数，右键查看源码<br>
+<br>
+先打印或预览，<br>
+后获取页码<br>
+LODOP=getLodop();<br>
+LODOP.On_Return=function(TaskID,Value){document.getElementById("S11").value=Value};<br>
+LODOP.GET_VALUE("PRINTSETUP_PAGE_COUNT","0");//获取该任务全部页数<br>
+};<br>
+<br>
+去掉捕获状态，样例22的返回值不需要捕获状态<br>
+<br>
+先写一个任务打印或预览，关闭预览或打印后。<br>
+再获取全部页数<br>
+<br>
+c-lodop需要用回调获取返回值<br>
+<br>
+function prn1_preview() {<br>
+LODOP=getLodop();<br>
+LODOP.PRINT_INIT("打印控件功能演示_Lodop功能_表单一");<br>
+LODOP.ADD_PRINT_HTM(20,27,300,40,"XXXXXX");<br>
+LODOP.PREVIEW();<br>
+};<br>
+function prn1_get() {//只用c-ldoop情况下<br>
+LODOP=getLodop();<br>
+LODOP.On_Return=function(TaskID,Value){document.getElementById("S11").value=Value};<br>
+LODOP.GET_VALUE("PRINTSETUP_PAGE_COUNT","0");//获取该任务全部页数<br>
+};<br>
+<br>
+只能单个任务获取，先预览或打印，再用一个任务获取全部页数<br>
+<br>
+参考http://www.c-lodop.com/faq/pp21.html<br>
+<br>
+预览左上角是小打印机图标，说明当前走的是c-lodop<br>
+<br>
+参考上面发的例子，先预览或打印，后获取页数<br>
+<br>
+分成两个任务，先预览或打印，再获取任务页数<br>
+<br>
+不能在一个任务里获取，分成两个任务，预览或打印一个任务，后面单独获取的。<br>
+<br>
+第一个任务执行完之后，例如预览关闭之后<br>
+<br>
+执行了打印后，或预览界面本身关闭后，手动关闭预览界面<br>
+<br>
+分成两个任务，先执行打印或预览，执行完之后，再点下一个，执行获取页数<br>
+<br>
+执行完之后，再执行下一个获取页数<br>
+<br>
+（图）<br>
+<br>
+群文件里有个之前发的，旧版本的样例22例子，这个会弹出的方式，关闭预览后，再获取<br>
+<br>
+新版样例22是内嵌的，如果你不是内嵌，可参考群文件旧版的例子，弹出预览后，关闭预览再获取。<br>
+<br>
+旧版样例22里有演示，进入后会弹出预览，关闭预览后，下面有获取的一些信息，有全部页数，点击可以获取<br>
+<br>
+不要连续点击，回调有等待时间，点击一个按钮后，等一会再点下一个，否则上一个的返回值会到下一个文本框里。<br>
+<br>
+（图）<br>
+上面这个是总页数<br>
+<br>
+（图）<br>
+其他的关闭预览后获取，后两个当前页这个只能是内嵌预览时获取。<br>
+全部的页数可以在上面获取。<br>
+<br>
+预览和打印，和获取全部页数分开写，可参考样例的写法。<br>
+先执行打印或预览，结束后再获取<br>
+<br>
+参考旧版的样例22写法，和之前发的例子。<br>
+<br>
+和样例一样，先执行预览或打印，后获取。<br>
+参数的含义可参考lodop技术手册http://www.c-lodop.com/download.html，或直接参考样例22的说明文本<br>
+<br>
+26.<span style="color: blue;font-weight: bold;">如果打印机的纸张是 横着放，  但是想要打印的内容是竖着的，需要怎么做，</span><br>
+横向纵向 参考http://www.c-lodop.com/blogs/Blog010.html<br>
+设置打印方向，参考样例5 http://www.c-lodop.com/demolist/PrintSample5.html<br>
+<br>
+横着放，需要打印机支持该纸张，参考http://www.c-lodop.com/blogs/Blog010.html<br>
+例如支持A4，不一定支持A4r<br>
+<br>
+A5打印机支持，A5宽高换过来属于自定义纸张，需要打印机支持<br>
+<br>
+打印机不支持自定义纸张，只能用支持的纸张尺寸。<br>
+可以正常A5进纸，不横过来进纸<br>
+<br>
+27.<span style="color: blue;font-weight: bold;">Operation not supported on selected printer</span><br>
+参考http://www.c-lodop.com/faq/pp1.html<br>
+用最新版对比试试http://www.c-lodop.com/download.html<br>
+查看下windows打印机列表是否有打印机，是否指定了默认打印机，指定有效默认打印机试试。<br>
+<br>
+重新指定下windows的默认打印机试试，指定一个有效的打印机<br>
+<br>
+参考http://www.c-lodop.com/faq/pp3.html<br>
+果是页面点击后打印，把获取LODOP对象放在打印按钮里触发。参考样例2http://www.c-lodop.com/demolist/PrintSample2.html<br>
+如果是需要一进入页面就
+进行打印，不需要点击页面的按钮等触发，可参考链接里的处理方法，加延迟或等c-lodop加载完再调用。<br>
+<br>
+28.<span style="color: blue;font-weight: bold;">打印报错</span><br>
+以管理员权限安装最新版c-lodop测试下http://www.c-lodop.com/download.html<br>
+<br>
+测试是否可以安装到启动成功界面<br>
+<br>
+29.<span style="color: blue;font-weight: bold;">国产系统是否兼容呢</span><br>
+参考http://www.c-lodop.com/download.html<br>
+linux版<br>
+根据CPU型号安装对应的linux版安装程序<br>
+<br>
+可以，根据CPU型号安装对应的linux版安装程序<br>
+<br>
+30.<span style="color: blue;font-weight: bold;">CORS报错</span><br>
+CORS阻挡了<br>
+关于谷歌Chrome浏览器访问本地打印设备问题的解决方案<br>
+(微软Edge浏览器也一样)<br>
+参考http://www.c-lodop.com/blogs/Blg027.html<br>
+<br>
+修改浏览器设置<br>
+操作步骤：<br>
+让客户在 Chrome 地址栏输入：chrome://flags/#local-network-access-check<br>
+找到 “Local Network Access check” 这个选项。<br>
+将其从 Default 改为 Disabled。<br>
+点击右下角的 “Relaunch” 重启浏览器。<br>
+<br>
+关于谷歌Chrome浏览器访问本地打印设备问题的解决方案<br>
+(微软Edge浏览器也一样)<br>
+参考http://www.c-lodop.com/blogs/Blg027.html<br>
+CORS阻挡了，可以修改谷歌设置<br>
+<br>
+31.<span style="color: blue;font-weight: bold;">标签打着打着，突然出现内容缺失，重启电脑后又恢复正常了，这个会是啥原因</span><br>
+用xps或pdf虚拟打印机测试下，<br>
+win7以后系统自带Microsoft XPS Document Writer虚拟打印机或者 下载安装群文件里的Doro PDF Writer虚拟打印机<br>
+调试JS，排查参数是否正常，并用最新版测试下<br>
+<br>
+以管理员权限安装最新版c-lodop测试下http://www.c-lodop.com/download.html<br>
+<br>
+快递单，小票，标签，票据等，建议用ADD_PRINT_TEXT等纯文本和画线等进行设计，不受浏览器解析的影响。<br>
+参考http://www.c-lodop.com/demolist/PrintSample4.html<br>
+<br>
+如果是大量打印，并多分一些任务试试，<br>
+批量打印，分页分任务，在页数和任务之间平衡一下，参考样例26，http://www.c-lodop.com/demolist/PrintSample26.html<br>
+<br>
+32.<span style="color: blue;font-weight: bold;">两次调用，页面还会弹出提醒，让我关闭</span><br>
+c-lodop一次只能打开一个窗口，只能一个任务输出<br>
+<br>
+33.<span style="color: blue;font-weight: bold;">页面提示"其它打印窗口已打开，请先关闭它!" 必须要点击确定才能继续打印是什么原因</span><br>
+参考http://www.c-lodop.com/faq/pp27.html<br>
+<br>
+双击桌面上的c-lodop快捷方式，重启一下本机的c-lodop，重启c-lodop可强制关闭前面的c-lodop窗口。<br>
+并排查是否有共享打印机，目前发现共享打印机会导致一些问题，删除共享打印机后，重新安装试试。<br>
+<br>
+34.<span style="color: blue;font-weight: bold;">7.132确定是有这个bug吗（之前聊天记录，同事让对方用最新版）</span><br>
+用最新版lodop7测试下，最新版优化较多，http://www.c-lodop.com/lodopsteprec-L.html<br>
+<br>
+35.<span style="color: blue;font-weight: bold;">Count-SubCount+1这个多少行-多少行显示不对</span><br>
+测试下样例31，http://www.c-lodop.com/demolist/PrintSample31.html<br>
+<br>
+直接测试下样例是否正常，参考样例的写法，并排查是否有内嵌表格或其他样式引起的<br>
+<br>
+36.<span style="color: blue;font-weight: bold;">窗口已打开</span><br>
+http://www.c-lodop.com/faq/pp27.html<br>
+<br>
+测试下官网样例http://www.c-lodop.com/demolist/PrintSample2.html<br>
+双击桌面上的c-lodop快捷方式，重启一下本机的c-lodop，重启c-lodop后刷新页面。<br>
+重启c-lodop后，刷新下页面后再点击样例的预览试试，只点击一次。<br>
+<br>
+如果样例正常，对照样例排查下代码，是否有返回值的语句，需要等前面的语句执行完成<br>
+<br>
+是的，分成两个任务输出，参考样例的写法，必须前一个任务完成，再点击一个。<br>
+<br>
+不能两个同时放一个按钮里，前面的语句完成需要时间<br>
+<br>
+直接测试下原来的样例22测试下。或直接写个简单例子。<br>
+<br>
+（图）<br>
+样例22是一进入页面就弹出了预览，如果是单独的，可以写两个按钮，先执行前一个，再执行后面的<br>
+function prn1_preview() {<br>
+LODOP=getLodop();<br>
+LODOP.PRINT_INIT("打印控件功能演示_Lodop功能_表单一");<br>
+LODOP.ADD_PRINT_HTM(20,27,300,40,"省略htm表格");<br>
+LODOP.PREVIEW();<br>
+};<br>
+function prn1_get() {//只用c-ldoop情况下<br>
+LODOP=getLodop();<br>
+LODOP.On_Return=function(TaskID,Value){document.getElementById("S11").value=Value};<br>
+LODOP.GET_VALUE("PRINTSETUP_PAGE_COUNT","0");//获取该任务全部页数<br>
+};<br>
+<br>
+是的，必须是前后关系，先打印或预览，后获取任务。<br>
+<br>
+不支持自动获取，预览或打印后直接获取，必须是有前后关系<br>
+<br>
+预览回调的是打印次数，直接打印获取的是发送指令成功。<br>
+参考样例，不需要前面加回调，只回调后的全部页数<br>
+<br>
+或尝试用样45的捕获状态的，http://www.c-lodop.com/demolist/PrintSample45.html<br>
+<br>
+（图）<br>
+这个用直接打印输出，不要用预览，直接打印后获取job代码，根据job代码获取<br>
+<br>
+样例45这个，直接打印和获取全部页数都需要用回调函数<br>
+右键查看源码<br>
+<br>
+先点上面的直接打印，查看下是否能获取到job代码<br>
+<br>
+（图）<br>
+先点1里的直接打印，获取到job代码后，再点下面的获取总页数<br>
+<br>
+如果样例45可以获取到，可以用这个方法<br>
+<br>
+37.<span style="color: blue;font-weight: bold;">如何在发送打印前获取到打印的总页数</span><br>
+打印或预览前获取不到<br>
+<br>
+如果自动分页，内容不固定，打印或预览前无法获取到页数。<br>
+或参考样例30，手动分页，自己控制每页的内容，设置固定的页数。<br>
+<br>
+预览或打印前获取不到总页数。<br>
+如果是想在内容里设置：<br>
+页码，参考样例6 http://www.c-lodop.com/demolist/PrintSample6.html<br>
+样例43http://www.c-lodop.com/demolist/PrintSample43.html<br>
+<br>
+38.<span style="color: blue;font-weight: bold;">lodop有新版本吗</span><br>
+最新版下载地址http://www.c-lodop.com/download.html<br>
+<br>
+最新版是6647，安装最新版测试下http://www.c-lodop.com/download.html<br>
+<br>
+是的，可以覆盖安装<br>
+<br>
+建议安装最新版并更换新的lodopFuncs.js，注意保留里面的注册语句，提示下载安装的文件替换成新版本的文件<br>
+<br>
+下载中心发行包里<br>
+<br>
+（图）<br>
+<br>
+可以安装发行包里的32位c-lodop，<br>
+32位c-lodop支持32和64位操作系统，可以都安装32位的c-lodop<br>
+http://www.c-lodop.com/download.html<br>
+<br>
+CLodop_Setup_for_Win32NT.exe<br>
+<br>
+三种角色及使用方法：<br>
+参考http://www.c-lodop.com/demolist/t1.html<br>
+如果是第一种角色，服务器端不需要安装，每个客户端本地安装<br>
+<br>
+39.<span style="color: blue;font-weight: bold;">设备有针式打印机和标签打印机，环境有本地开发环境、测试环境、准生产和生产4个环境，现在的打印情况如下：<br>
+1、本地开发环境，标签打印机可打印、针式打印机未打印，域名：localhost<br>
+2、测试环境，标签打印机可打印、针式打印机未打印，域名：xxxx.com.cn<br>
+3、准生产环境，标签打印机可打印、针式打印机可打印，域名：yyy.zzz.com<br>
+4、生产环境，标签打印机可打印、针式打印机可打印，域名：yyyy.zzz.com<br>
+本地开发环境、测试环境、准生产和生产4个环境所配置的端桥为同一个<br>
+打印服务的域名为：mmmm.zzz.com<br>
+针式打印机未打印的具体现象为，浏览器未报错，服务端未报错，就是打印机不打印，没有看到打印队列什么的</span><br>
+用有问题的客户端，访问下http://[C-Lodop服务所在主机ip或域名]:[C-Lodop端口]/c_aobridge试试<br>
+<br>
+三种角色及使用方法：<br>
+参考http://www.c-lodop.com/demolist/t1.html<br>
+是哪种角色，还是本地和远程的都有。<br>
+如果也有本地的，访问http://localhost:8000欢迎页面试试<br>
+选不同的打印机打印测试下<br>
+<br>
+如果确认是AO角色，用有问题的客户端，访问下http://[C-Lodop服务所在主机ip或域名]:[C-Lodop端口]/c_aobridge试试<br>
+查看是否能访问，或有超出提示<br>
+<br>
+AO端桥模式，和域名无关，绑定AO服务器的机器硬件，用有问题的客户端访问AO服务器的欢迎页面测试下http://[C-Lodop服务所在主机ip或域名]:[C-Lodop端口]/c_aobridge<br>
+<br>
+（图）<br>
+<br>
+图中的这些访问端，累计的是访问端的数量。<br>
+<br>
+用那个访问端访问欢迎页面测试下<br>
+<br>
+选其他端桥测试下http://[C-Lodop服务所在主机ip或域名]:[C-Lodop端口]/c_aobridge<br>
+<br>
+AO服务器是否是同一个AO服务器，如果是多个AO服务器，该电脑访问各自服务器的欢迎页面测试下<br>
+<br>
+38.<span style="color: blue;font-weight: bold;">直接print，没有设置打印机，就会弹出这个页面嘛</span><br>
+PRINTA弹出打印机选择页面，PRINT不弹出<br>
+<br>
+39.<span style="color: blue;font-weight: bold;">今天凌晨3点的时候c-lodop服务连接不上，早上9点半的时候我们登录服务器上，<br>右下角未发现c-lodop服务图标，大概过了20秒后c-lodop图标出现，然后c-lodop服务可以正常连接。<br>从服务器日志看，服务器无重启日志，帮忙看看怎么排查和解决这个问题 ：版本：c-lodop version:6.6.4.2，服务器：Windows Server 2022 数据中心版 64位中文版<br></span><br>
+以管理员权限安装最新版c-lodop测试下http://www.c-lodop.com/download.html<br>
+<br>
+访问下http://localhost:8000/c_sysmessage，查看本机c-lodop的出错信息<br>
+中间localhost替换成集中打印或AO服务器的地址<br>
+<br>
+如果凌晨定时重启没启动成功，这个日志会是后续启动之后的日志<br>
+<br>
+出问题的时候再访问这个地址测试下，先安装最新版6647测试下<br>
+<br>
+以管理员权限安装最新版c-lodop测试下http://www.c-lodop.com/download.html<br>
+以管理员权限安装，确保重启c-lodop后有权限，并用最新版测试<br>
+<br>
+参考http://www.c-lodop.com/download.html<br>
+目前支持linux桌面版<br>
+<br>
+目前只有桌面版的linux版，上面出c-lodop更新最新版测试下，凌晨三点默认会定时重启，需要重启时有权限启动。<br>
+<br>
+如果已经购买了D注册。<br>
+在集中打印或AO服务器上，http://localhost:8000/c_options 设置显示选项(需注册)<br>
+D注册号，可以关闭云主机的凌晨定时重启。<br>
+<br>
+安装最新版测试下，确保凌晨定时重启可以成功启动<br>
+<br>
+40.<span style="color: blue;font-weight: bold;">当时注册的是Version:3.0.9.2，可以免费升级到最新的版本吗？（请求号））</span><br>
+可以，安装最新版测试下，注册号对后续版本都有效。<br>
+安装新版本后填上注册号再测试下<br>
+<br>
+41.<span style="color: blue;font-weight: bold;">. 电脑端已开启打印驱动，电脑端可以打印。2. 将电脑锁屏。<br>3. 重新解锁电脑。此时打印驱动自动关闭了，手动启动后，电脑端可以正常打印。<br>4. 使用手机进行 AO 打印时，提示「没有端桥」，无法打印。</span><br>
+电脑锁屏是否是处于睡眠等情况，需要windows打印服务和c-lodop处于启动状态<br>
+<br>
+开机是否是否可以自启动，如果开机也没有自启动：<br>
+参考http://www.c-lodop.com/faq/pp5.html<br>
+排查开机启动项，用管理员权限安装最新版http://www.c-lodop.com/download.html，右键以管理员权限运行，再对比试试。<br>
+排查c-lodop是否能开机自启动，默认情况c-lodop是开机自动启动的，没自动开启可能问题：<br>
+1. 在系统msconfig启动选项列查看c-lodop是否是开启自启动；<br>
+2. 当前操作用户权限不足，无系统管理员权限；<br>
+3. 注意安全软件禁用c-lodop. 目前常用的360及金山已进行了安全认证，其他的杀毒软件请加入白名单，或直接上报提交对应的杀毒软件服务器。<br>
+<br>
+有可能，可以测试下，如果电脑睡眠等，会影响windows打印服务和c-lodop启动。<br>
+需要让windows处于登录状态<br>
+<br>
+42.<span style="color: blue;font-weight: bold;">.你们支持的linux系统的版本 有要求吗</span><br>
+参考http://www.c-lodop.com/download.html<br>
+linux版<br>
+根据CPU型号安装对应的linux版安装程序<br>
+<br>
+和CPU架构有关，根据CPU型号安装对应的linux版安装程序<br>
+<br>
+需要是linux桌面版<br>
+<br>
+支持Linux(如ubuntu及麒麟、统信等国产)操作系统<br>
+<br>
+和打印机无关<br>
+<br>
+43.<span style="color: blue;font-weight: bold;">6226，ActiveX， Out of memory</span><br>
+参考http://www.c-lodop.com/faq/pp21.html<br>
+建议Lodop控件升级到C-Lodop云打印 参考http://www.c-lodop.com/faq/pp7.html<br>
+<br>
+或重启下电脑，清理下电脑内存。<br>
+建议参考上面链接，Lodop控件方式升级到C-Lodop云打印<br>
+<br>
+44.<span style="color: blue;font-weight: bold;">图片打印出来很模糊</span><br>
+如何输出清晰图片 参考http://www.c-lodop.com/faq/pp14.html<br>
+<br>
+45.<span style="
+color: blue;font-weight: bold;">hiti打印机横向 怎么调整</span><br>
+横向纵向 参考http://www.c-lodop.com/blogs/Blog010.html<br>
+设置打印方向，参考样例5 http://www.c-lodop.com/demolist/PrintSample5.html<br>
+<br>
+如果是进纸方向横向，进入lodop的打印预览查看下该自定义纸张是否支持<br>
+<br>
+进入lodop的打印预览查看下效果<br>
+<br>
+参考http://www.c-lodop.com/blogs/Blog010.html<br>
+注意这里的横向纵向指的是内容的方向，不是纸张的方向。<br>
+<br>
+参考http://www.c-lodop.com/blogs/Blog010.html<br>
+和进纸方向有关，进入预览查看下当前的纸张和内容效果。<br>
+横向是内容横向，不是纸张的方向。<br>
+<br>
+46.<span style="color: blue;font-weight: bold;">下面的是你lodop打印的 字体怎么这么淡</span><br>
+打印项是什么语句输出的，是add_print_text纯文本，还是add_print_htm超文本，还是add_print_pdf打印项，还是图片打印项<br>
+<br>
+47.<span style="color: blue;font-weight: bold;">add_print_htm，印章 怎么透明</span><br>
+测试下样例37http://www.lodop.net/demolist/PrintSample37.html<br>
+不是所有打印机都支持透明图打印，需要实际测试下。<br>
+<br>
+48.<span style="color: blue;font-weight: bold;">https这种 pdf 标签会偶现不出纸</span><br>
+官网下载中心，下载最新的C-lodop<br>
+http://www.c-lodop.com/download.html<br>
+安装后在欢迎页面末尾找“PDF打印”链接，或输入地址:<br>
+http://localhost:8000/c_pdfprint<br>
+用最新版测试下，并测试下步骤1里的本地路径对比下，https的需要第四步，下载后打印。<br>
+<br>
+用本地路径测试下，排查是否和该URL有关<br>
+<br>
+http://localhost:8000/c_pdfprint<br>
+欢迎页面步骤1里的本地路径<br>
+<br>
+步骤1里不要用URL，用本地路径测试下，排除URL问题。<br>
+<br>
+参考欢迎页面的第四步，(例如Https方式)需先下载好再打印，<br>
+（注意这步演示需要访问地址https://localhost.lodop.net:8443/c_pdfprint才行）<br>
+且pdf所在域名和当前域名在同一个域名下，否则会有跨域问题<br>
+是的，如果本地路径正常，就是和该URL有关。<br>
+<br>
+域名需要是一样的，否则会有跨域问题，可以查看下浏览器的JS报错信息<br>
+<br>
+是clodopFuncs.js报错吗，还是其他地址报错<br>
+<br>
+步骤4是转成了base64，可以改成打印设计，选中打印项，右键属性里查看下转成的base64是否完整。<br>
+<br>
+进入预览查看下效果，是否显示正常<br>
+<br>
+偶先的不好判断，URL和网络有关，并排查网络是否稳定<br>
+<br>
+URL是需要网络的，如果URL访问不了，或步骤4下载失败，就是空白的。<br>
+没有判断方法，如果本地路径正常无法还原问题，就是和该URL有关<br>
+<br>
+49.<span style="color: blue;font-weight: bold;">AO打印，怎么判断真实出纸打印</span><br>
+访问下http://[C-Lodop服务所在主机ip或域名]:[C-Lodop端口]/c_aobridge<br>
+ LODOP.On_Return=function(TaskID,Value){ alert("打印结果:"+Value); };<br>
+LODOP.PRINT();<br>
+远程的只能判断是否加入队列<br>
+<br>
+集中打印和端桥角色，只能判断PRINT的返回值，发送指令加入队列算成功。<br>
+<br>
+样例45的捕获状态只能是第一种角色<br>
+<br>
+如果您有客户端本地打印角色，也可以用这个样例45，判断job不在队列<br>
+http://www.c-lodop.com/demolist/PrintSample45.html<br>
+<br>
+不是，三种角色及使用方法：<br>
+参考http://www.c-lodop.com/demolist/t1.html<br>
+<br>
+访问下http://[C-Lodop服务所在主机ip或域名]:[C-Lodop端口]/c_aobridge<br>
+LODOP.On_Return=function(TaskID,Value){ alert("打印结果:"+Value); };<br>
+LODOP.PRINT();<br>
+后两种可以简单判断，发送指令加入队列算成功<br>
+<br>
+检查真实打印机是否脱机，是否卡纸等打印机故障<br>
+<br>
+在队列里打印不出来，一般是打印机或打印机驱动出现问题<br>
+<br>
+远程打印角色不能捕获状态，在队列打印不出来，建议直接通过打印机驱动等排查打印机故障<br>
+<br>
+50.<span style="color: blue;font-weight: bold;">条码照片图</span><br>
+参考http://www.c-lodop.com/faq/pp10.html 条码随着数值不同，宽度可能不同，无法做到完全统一大小，可估计最大宽度，<br>最后的实际宽度一般是小于等于设定宽度。<br>
+<br>
+影响条码识别率的可能原因 http://www.c-lodop.com/faq/pp6.html<br>
+以管理员权限安装最新版c-lodop测试下http://www.c-lodop.com/download.html<br>
+条码随着数值不同，宽度无法统一，目前只能是这个效果<br>
+<br>
+可以尝试下，最后的实际宽度一般是小于等于设定宽度。<br>
+不要超出纸张和可打区域，用不同的数值测试下，不同数值宽度不同。<br>
+<br>
+可以直接在打印设计里拖动调整，宽度跳跃式放大或缩小，是非线性<br>
+<br>
+影响条码识别率的可能原因 http://www.c-lodop.com/faq/pp6.html<br>
+再增大宽度测试下，并查看下当前是否是6647最新版<br>
+<br>
+那个是二维码的，条码无法统一大小<br>
+<br>
+参考http://www.c-lodop.com/faq/pp10.html<br>
+宽度跳跃式放大或缩小，是非线性，因为受所有条码竖的合计值影响。<br>
+条码竖条的宽度不同。<br>
+<br>
+确认是6647，影响条码识别率的可能原因 http://www.c-lodop.com/faq/pp6.html<br>
+目前只有这些方法，或检查条码扫描枪的问题，或打印机精度问题<br>
+<br>
+参考http://www.c-lodop.com/faq/pp10.html 条码随着数值不同，宽度可能不同，无法做到完全统一大小，可估计最大宽度，最后的实际宽度一般是小于等于设定宽度。<br>
+lodop的条码数值不同，目前只能是这个效果<br>
+<br>
+如何输出清晰图片 参考http://www.c-lodop.com/faq/pp14.html<br>
+或尝试用图片输出<br>
+<br>
+非常抱歉，LODOP的条码数值不同，无法统一大小。<br>
+或用图片输出http://www.c-lodop.com/faq/pp14.html<br>
+<br>
+可以实际测试下，用链接的方式单独输出图片，可以提高图片清晰度<br>
+<br>
+是的，参考http://www.c-lodop.com/faq/pp14.html<br>
+<br>
+lodop的条码，增大条码宽度测试下，如果都扫不上，排查是否是扫描枪的问题<br>
+<br>
+http://www.c-lodop.com/demolist/PrintSample11.html<br>
+直接测试下样例11的条码试试，该扫描枪，是否有可以扫描的条码<br>
+<br>
+非常抱歉，条码数值不同，无法统一大小，且总是小于或等于设置的宽度，无法设置完全按照打印项宽度。<br>
+去掉这句测试下，这个是缩放，会缩放所有打印项导致变形LODOP.SET_PRINT_MODE('PRINT_PAGE_PERCENT', 'Full-Width');<br>
+<br>
+LODOP.SET_PRINT_MODE('PRINT_PAGE_PERCENT', 'Full-Width');<br>
+去掉这句后，修改样式，控制在纸张范围内<br>
+<br>
+这个会缩放所有打印项，不是单独缩放某一个。<br>
+如果宽度超出纸张，建议修改html内部内容和样式，控制在纸张范围内，留足边距<br>
+<br>
+安装最新版c-lodopl,对打印项进行缩放<br>
+所有对象都支持单独变形缩放(此前仅整页缩放)，例如：<br>
+LODOP.SET_PRINT_STYLEA(0,"ScalX",1.2); //水平放大1.2倍<br>
+LODOP.SET_PRINT_STYLEA(0,"ScalY",1.5); //垂直放大1.5倍<br>
+<br>
+这个可以设置缩放倍数，无法设置针对纸张的整宽或整页。<br>
+如果需要的缩放大小固定，可以用这个测试下<br>
+<br>
+样例42的都会对所有打印项缩放，无法设置单独对一个不缩放http://www.c-lodop.com/demolist/PrintSample42.html<br>
+<br>
+
+51<span style="color: blue;font-weight: bold;"> 打印预览没问题，但是实际打印出来中间有很高一片空白是为什么呢</span><br>
+用xps或pdf虚拟打印机测试下，<br>
+win7以后系统自带Microsoft XPS Document Writer虚拟打印机或者 下载安装群文件里的Doro PDF Writer虚拟打印机<br>
+<br>
+如果虚拟打印机正常，并查看下真实打印机预览下方纸张大小是否正常，是否有多出空白页<br>
+<br>
+预览查看下页数是否正常，是否有空白页。<br>
+如果页数正常，纸张高度正常，打印机走纸出现问题，在打印机和打印机驱动上排查下<br>
+<br>
+偶发性的不好判断，用xps或pdf虚拟打印机测试下，<br>
+win7以后系统自带Microsoft XPS Document Writer虚拟打印机或者 下载安装群文件里的Doro PDF Writer虚拟打印机<br>
+用虚拟打印机多测试几次试试，测试是否可以还原问题<br>
+<br>
+并查看下版本，是否是最新版6647，以管理员权限安装最新版c-lodop测试下http://www.c-lodop.com/download.html<br>
+<br>
+偶发性的不好判断，用xps或pdf虚拟打印机测试下，<br>
+win7以后系统自带Microsoft XPS Document Writer虚拟打印机或者 下载安装群文件里的Doro PDF Writer虚拟打印机<br>
+用虚拟打印机多测试几次试试，测试是否可以还原问题<br>
+如果虚拟打印机还原不了，理论上本机虚拟打印没问题的话，说明插件代码没问题，程序可做的努力就的确很少了，<br>毕竟windows下的打印是微软倡导的设备无关系原则，要在打印机和打印驱动程序 系统上排查下<br>
+<br>
+虚拟打印机正常，真实打印机预览正常，只能和打印机或打印机驱动有关。<br>
+先用虚拟打印机测试下是否可以还原问题。<br>
+<br>
+如果虚拟打印机可以还原，可能和内容或样式有关。<br>
+<br>
+win7以后系统自带Microsoft XPS Document Writer虚拟打印机或者 下载安装群文件里的Doro PDF Writer虚拟打印机<br>
+安装后，会在windows打印机列表里，选择该打印机，可以打印成xps或pdf文件<br>
+<br>
+百度或AI下这个提示，这个是pdf虚拟打印机的功能<br>
+<br>
+或您截图下真实打印机的预览截图，下方会显示当前页数，查看下是否有空白页。<br>
+<br>
+-----------百度AI的结果，太多了，不发给客户了，属于虚拟打印机的问题---<br>
+✅ ‌系统打印服务异常‌：Windows的Print Spooler打印后台处理服务未启动，是这类虚拟PDF软件失效的首要原因。可以按下Win+R输入<br>services.msc打开服务列表，找到Print Spooler服务，将启动类型改为「自动」并手动启动该服务，之后重试生成PDF。<br>
+✅ ‌文件写入权限不足‌：当前Windows账户对E盘的Temp临时目录没有写入权限，或者软件没有以管理员身份运行，导致系统拦截了PDF文件的创建操作。右键点击软件快捷方式，选择「以管理员身份运行」，同时确认目标保存文件夹没有被设置为只读属性。<br>
+✅ ‌路径与端口配置异常‌：当前报错路径前后出现了多余的问号，大概率是路径识别异常，也可能是软件的虚拟打印端口配置被改动。<br>可以尝试把保存路径修改为桌面等简单路径，若仍无效，卸载软件后重新安装，让程序自动重建正确的端口配置即可。<br>
+✅ ‌驱动或安装文件损坏‌：杀毒软件误删、系统更新都可能破坏虚拟打印机的驱动文件，此时卸载软件后重启电脑，暂时关闭安全软件后重新安装最新版本，就能修复损坏的组件。<br>
+-------------------------<br>
+<br>
+截图下预览的纸张高度是否正常，如果纸张高度有问题，也会多走纸<br>
+<br>
+如果有其他打印机，也可以用其他打印机测试下<br>
+<br>
+系统打印服务异常‌：Windows的Print Spooler打印后台处理服务未启动，是这类虚拟PDF软件失效的首要原因。可以按下Win+R输入<br>services.msc打开服务列表，找到Print Spooler服务，将启动类型改为文件写入权限不足‌：<br>当前Windows账户对E盘的Temp临时目录没有写入权限，或者软件没有以管理员身份运行，导致系统拦截了PDF文件的创建操作。右键点击软件快捷方式，<br>选择「以管理员身份运行」，同时确认目标保存文件夹没有被设置为只读属性。<br>
+排查下上面虚拟打印机的报错，解决问题后，用虚拟打印机测试下<br>
+<br>
+理论上本机虚拟打印没问题的话，说明插件代码没问题，程序可做的努力就的确很少了，<br>毕竟windows下的打印是微软倡导的设备无关系原则，要在打印机和打印驱动程序 系统上排查下<br>
+<br>
+如果有其他打印机，也可以用其他打印机测试下<br>
+<br>
+和打印机或打印机驱动有关。<br>
+并仔细观察下这几个打印机的预览，确认纸张，可打区域，和页数正常。<br>
+<br>
+虚拟打印机正常，真实打印机预览正常，其他也有打印机可以正常打印，<br>
+只能和有问题的打印机或打印机驱动有关。<br>
+<br>
+截图下这特定打印机的特定单子的预览截图，有多页，多页都截图下，这边查下是否有空白页或空白高度<br>
+<br>
+截图预览时，也截图下方的状态栏，查看下当前是3页还是4页，<br>
+这个是否是该有问题的真实打印机预览的<br>
+<br>
+
+
+
+
+a1.<span style="color: blue;font-weight: bold;">申请号又变回XXX，看看这是怎么回事</span><br>
+请求号绑定主板网卡硬件信息，不要禁用网卡。如果网卡顺序引起的请求号变化，填上之前的注册还是有效的，只要包含注册时的主网卡就可以。<br>
+填上之前的注册号测试下。<br>
+并以管理员权限安装最新版c-lodop测试下http://www.c-lodop.com/download.html<br>
+<br>
+安装最新版测试下，<br>
+访问下http://localhost:8000/c_sysmessage?subopt=regid<br>
+复制一下里面的[REGID Info]信息<br>
+记录当前的信息，如果请求号再变化，再复制下新的信息，这边对比下。<br>
+<br>
+可以先记录下当前信息，下次再变时，再记录下信息<br>
+访问下http://localhost:8000/c_sysmessage?subopt=regid<br>
+复制一下里面的[REGID Info]信息<br>
+<br>
+a2.<span style="color: blue;font-weight: bold;">打印条形码的时候，那个宽度有时调大 1 PX，它就长很多，没办法精确的设定条形码宽度</span><br>
+参考http://www.c-lodop.com/faq/pp10.html<br>
+宽度跳跃式放大或缩小，是非线性，因为受所有条码竖的合计值影响。<br>
+<br>
+如果数值相同，可以调整到大致大小，然后再用缩放测试下<br>
+安装最新版c-lodopl,对条码或二维码打印项进行缩放<br>
+所有对象都支持单独变形缩放(此前仅整页缩放)，例如：<br>
+LODOP.SET_PRINT_STYLEA(0,"ScalX",1.2); //水平放大1.2倍<br>
+LODOP.SET_PRINT_STYLEA(0,"ScalY",1.5); //垂直放大1.5倍<br>
+可以先通过宽高调整到大致大小，再对打印项缩放微调测试下，只要最后可以扫描出来就可以<br>
+<br>
+a3.<span style="color: blue;font-weight: bold;">调起这个打印预览界面时，有没有回调通知web调起成功的，因为有时第一次调起会很慢</span><br>
+打印过慢，可能和很多原因有关：打印内容或样式或图片等过多，有需要下载有脚步执行或本身网络慢；<br>
+机器性能过低 系统ie有问题或缓存过多；或使用的是共享打印机。<br>
+如果预览页数多，可以多分一些任务，太多不建议预览，建议直接打印，在任务和页数之间平衡一下，参考样例26<br>
+http://www.c-lodop.com/demolist/PrintSample26.html<br>
+<br>
+打印预览有返回值，但返回值是打印次数，和调起无关。<br>
+http://www.c-lodop.com/demolist/PrintSample35.html<br>
+可以排查下上面打印过慢的条目，如果页数过多，多分一些任务试试<br>
+<br>
+a4.<span style="color: blue;font-weight: bold;">这边又个客户的电脑预览可以，但是打印打不出来，虚拟打印机保存pdf也保存不了</span><br>
+用其他打印机测试下，查看下是否能加入队列<br>
+<br>
+如果不用lodop也打印不了，排查系统打印服务(Print Spooler)是否开启了<br>
+<br>
+a5.<span style="color: blue;font-weight: bold;">WebSocket connection to 'ws://127.0.0.1:8090 CLodopfuncs.js?priority=1:59/c_webskt/' failed: Error in connection establishment:</span><br>
+以管理员权限安装最新版c-lodop测试下http://www.c-lodop.com/download.html<br>
+<br>
+安装最新版后，如果谷歌正在升级，等升级完成后，重启谷歌浏览器再测试下<br>
+<br>
+和浏览器有关，用其他浏览器测试下，如果当前浏览器正在自动升级，等自动升级完成后再测试下，并确保当前是最新版<br>
+<br>
+测试下样例<br>
+http://www.c-lodop.com/demolist/PrintSample2.html<br>
+或者<br>
+https://www.lodop.net/demolist/PrintSample2.html<br>
+如果是http的测试http的例子，如果是https网站，测试https的例子<br>
+如果样例报错，查看下浏览器的JS报错信息<br>
+<br>
+截图下样例2的JS报错信息<br>
+<br>
+需要在有问题的电脑上测试<br>
+查看下浏览器的JS报错信息，如果是CORS阻挡了<br>
+关于谷歌Chrome浏览器访问本地打印设备问题的解决方案<br>
+(微软Edge浏览器也一样)<br>
+参考http://www.c-lodop.com/blogs/Blg027.html<br>
+<br>
+修改浏览器设置<br>
+操作步骤：<br>
+让客户在 Chrome 地址栏输入：chrome://flags/#local-network-access-check<br>
+找到 “Local Network Access check” 这个选项。<br>
+将其从 Default 改为 Disabled。<br>
+点击右下角的 “Relaunch” 重启浏览器。<br>
+<br>
+或先用其他浏览器测试下，如果是CORS阻挡了，可以尝试修改谷歌设置后重启下谷歌浏览器<br>
+<br>
+让客户测试下样例2，发一下浏览器的JS报错信息，可以看一下具体的报错。<br>
+或直接先让对方用其他浏览器测试下<br>
+<br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+其他.<span style="color: blue;font-weight: bold;">收发票和收注册号邮箱不同问题</span><br>
+由于之前也有很多客户，收发票和收注册号邮箱不同，客户要求发票不要发收注册号邮箱，所以一般只要开票信息后面带着邮箱，就默认发票发到开票信息的邮箱里，注册号邮箱的不发。<br>
+不过这样，有的购买的是采购，有的购买的是程序员，有时候购买的人收发票，他们的同事程序员收注册号。有的是程序员购买收注册号，发票是财务的邮箱。<br>
+所以一般是对应的发，但有时候也有例外，这次客户说发票收不到，查到已经发了，发的是开票信息后面留的邮箱，后续客户问发的是不是收注册号的那个邮箱，所以该客户其实也是想用收注册号的邮箱收发票的。<br>
+----解决方法-----<br>
+如果以后不是客户单独说明，自己可以收注册号和收发票的邮箱，两个邮箱都发一份。<br>
+当客户单独说明发票不要发注册号邮箱上，再单独发收发票的邮箱。<br>
+-------------------<br>
+<br>
+之前也遇到过，自己想着干脆不管怎样，两个邮箱都发，但是后续有客户不同意，说发票只能发收发票的邮箱，收注册号的不能发，<br>收注册号的是另一伙人。后续就改成单独发了，目前看起来，如果客户不单独说明，最好两个邮箱都发。<br>
+<br>
+其他2.<span style="color: blue;font-weight: bold;">加群问题</span><br>
+中午吃完饭后，发现销售领导私聊给自己发消息：以后进群松点。大体的都可以进来。<br>
+<br>
+c-lodop出了问题，想请教一下，之类的验证消息，也通过了，估计是销售领导通过的，但销售领导让我负责加群，虽然其他人也都是管理员，但是加群她觉得有问题，也会找我。<br>
+这次也是，私聊自己，可能是因为其他人，其他领导一般是不让非开发人员或采购之类的加群的，验证消息就是过滤这些终端用户和非开发人员的，加了，其他领导可能会训我，而且免费群的同事估计也会有意见，因为会增加免费群同事的非必要问题的回复量，不加，这个销售领导又不满意。<br>
+<br>
+再看看情况吧，反正公司效益不好，也不长久了，自己也打扫尽快找工作换工作了，扣钱就扣吧，目前打算按照销售领导的，差不多的都让进，其他领导和同事的事情就不先考虑了。<br>
+<br>
+（---后续中午销售领导放入的用户，果然是个非开发人员，问的是提示安装启动问题，不知道JS报错信息，是个用户--）<br>
+<br>
+虽然这次是销售领导让对方进群的，但销售领导私聊，以后让我宽松一些，放这些人进群，加群是我的责任，因为审核问题不用再这么严格，估计免费群会进很多非开发人员，等其他领导找我再说吧。让不让这些人群，都会得罪一些人，先按销售领导说的办吧，反正这个工作也不会太久。<br>
+<br>
+其他3.<span style="color: blue;font-weight: bold;">发pdf模板问题</span><br>
+领导让开一个上个月的发票，我根据截图的昵称找该订单的信息，在录入表格和千牛里分别搜索，查看下是哪个订单。<br>
+同时，领导让我发一下请求号的发票样式，我想着是从下载备份的pdf文件里找，还是直接登录网站开票系统找，自己倒是有模板之前发群文件里了，但领导应该是要最近的。<br>
+想着还要打开excel表格找对应价格的，然后再搜自己备份的pdf文件，还不如直接登录系统，反正也是需要开票的，再从excel里找对应价格的，在查询查到对应的请求号的发票截图。<br>
+但开票系统网站需要登录，填入后还需要手机验证码登录，在登录界面时，销售领导过了，说先发pdf截图，我说还没登录，我直接在pdf文件里找了一个请求号的pdf，缩小后截图发给了领导。<br>
+<br>
+因为开票系统需要登录，需要耗费时间，以后领导再要，可以直接用excel表格和登录录入表格，和pdf文件截图，这样速度更快。<br>
+<br>
+其他4.<span style="color: blue;font-weight: bold;">更新网站</span><br>
+下载中心lodop7更新到7144版：<br>
+http://www.c-lodop.com/download.html<br>
+<br>
+rpm更换为新的安装包：<br>
+http://www.c-lodop.com/download.html<br>
+<br>
+其他5.<span style="color: blue;font-weight: bold;">更新网站</span><br>
+关于客户端Windows系统语言（字符集）对Lodop注册号的影响和排查步骤：<br>
+http://www.c-lodop.com/faq/pp43.html<br>
+<br>
+注册号无效原因排查问答：<br>
+修改：5、6、7、7.1、7.2、7.3去掉。改成：<br>
+5.公司名称注册的，仅个别电脑无效时，参考如下排查步骤：<br>
+系统语言设置对注册号的干扰排查>>>(链接：http://www.c-lodop.com/faq/pp43.html)，<br>
+后面的序号重排<br>
+http://www.c-lodop.com/faq/ph01.html<br>
+<br>
+修改去掉:(链接：http://www.c-lodop.com/faq/pp43.html)，<br>
+去掉:( 可以简单验证一下LICENSES语句的有效性：在您的Lodop打印代码中加入授权信息语句，位置在 初始化LODOP.PRINT_INIT(***)语句后，直接打印<br>LODOP.PRINT()语句前，加入后验证，直接打印无水印或无其他提示说明授权信息有效；)<br>
+http://www.c-lodop.com/faq/ph01.html<br>
+<br>
+标题修改为：系统语言设置对注册号的干扰排查<br>
+http://www.c-lodop.com/faq/pp43.html<br>
+<br>
+其他6.<span style="color: blue;font-weight: bold;">未更新网站，邮箱发票退信</span><br>
+（您的邮件被收件人（XXXXXXXXXXXx）所在服务商判为垃圾邮件，对方不予接收。）<br>
+<br>
+另一个领导更新的，中午正在开票，是个对公的，销售领导私聊发的截图开票公司名，搜到税号，开完用开票网站的发送，显示退信，<br>又试了下，还是退信，退信不是收件人不存在，而是被判为垃圾邮件：<br>
+那个领导在跟前看着我演示点了下，然后退信了，我咨询销售领导，销售领导说在淘宝旺旺上发一下pdf，因为是对公，不知道对方的旺旺和订单，销售领导发了下旺旺截图，自己通过旺旺昵称找到了该客户的聊天记录。发了pdf。<br>
+后续那个领导自己去电脑上更新了，并在群里发了，后续自己试了下直接在邮箱里附件发pdf，竟然发成功了，<br>开票网站的那个发送后会退信，单独发可以，查看了下网站发的附件为mail.eml。点开是税务局的一些文本。也可能的是客户的邮箱问题。<br>
+<br>
+----------------<br>
+一、常见问题排查：<br>
+......<br>
+二、域名注册问题排查：<br>
+......<br>
+三、公司名注册问题排查：<br>
+......<br>
+四、其他问题排查：<br>
+......<br>
+五、验证注册的简单写法：<br>
+LODOP.PRINT_INIT(""); //初始化语句<br>
+....                  //其它语句<br>
+LODOP.SET_LICENSES... //注册语句<br>
+LODOP.PRINT();        //直接打印语句<br>
+----------------<br>
+<br>
+其他7.<span style="color: blue;font-weight: bold;">更新网站</span><br>
+修改为：首要排查步骤：不要修改参数，要原封不动地复制官方发给您你的整行语句，包括空参数！<br>
+从“不要。。。。”开始变红<br>
+http://www.c-lodop.com/faq/ph01.html<br>
+<br>
+去掉短线<br>
+http://www.c-lodop.com/faq/ph01.html<br>
+<br>
+链接改为打开新页：<br>
+http://www.c-lodop.com/faq/ph01.html<br>
+<br>
+（---因为6是自己在处理按退信发票的事情，是另一个领导开的，目前自己发票的都处理完了，更新这个的时候，<br>重新送ftp上复制了该html，为了保险，检查了下，发现和网页不一致，刷新ftp页面，又重新下载了下，还是有差异。删除本地以前的这个html，<br>重新ftp上复制，还是有问题。因为那个验证写法的一开始那个领导没有对齐，大领导说要对齐。所以网页上是加了空格的对齐的，<br>检查网页源码，和复制下来的html源码，发现对齐的空格没有。<br>
+两个人同事更新网站，不知道是不是需要对方刷新问题。<br>
+<br>
+后来测了几次，都没成功把最新的html下载下来。直接把html里右键查看源码里的源码复制来一遍到本地的html，然后再进行了修改，后放网上，看上去可以了。<br>
+<br>
+其他8.<span style="color: blue;font-weight: bold;">更新网站</span><br>
+非Unicode程序的语言、 Language for non-Unicode Program、【非Unicode程序的语言】<br>
+设置为蓝色<br>
+http://www.c-lodop.com/faq/pp43.html<br>
+<br>
+
+
+
+
+
+<!--main_middle结束-->		
+
+										
+        <div class="box box_footer"><!--box_footer开始-->
+            <div class="footer">
+<p>lodop简短问答页面.</p>
+            </div>
+        </div><!--box_footer结束-->
+
+
+</div><!--body结束-->
+ </body>
+</html>
